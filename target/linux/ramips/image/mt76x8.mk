@@ -621,6 +621,23 @@ define Device/tplink_archer-mr200-v5
 endef
 TARGET_DEVICES += tplink_archer-mr200-v5
 
+  #IMAGE_SIZE := 15872k
+define Device/tplink_archer-mr200-v5-16mb
+  $(Device/tplink-v2)
+  IMAGE_SIZE := 16064k
+  DEVICE_MODEL := Archer MR200
+  DEVICE_VARIANT := v5 (16MB)
+  TPLINK_FLASHLAYOUT := 8MLmtk
+  TPLINK_HWID := 0x20000005
+  TPLINK_HWREV := 0x5
+  TPLINK_HWREVADD := 0x5
+  DEVICE_DTS := mt7628an_tplink_archer-mr200-v5-16mb
+  DEVICE_PACKAGES := kmod-mt76x0e uqmi kmod-usb2 kmod-usb-serial-option
+  IMAGES := sysupgrade.bin tftp-recovery.bin
+  IMAGE/tftp-recovery.bin := pad-extra 128k | $$(IMAGE/factory.bin)
+endef
+TARGET_DEVICES += tplink_archer-mr200-v5-16mb
+
 define Device/tplink_re200-v2
   $(Device/tplink-safeloader)
   IMAGE_SIZE := 7808k

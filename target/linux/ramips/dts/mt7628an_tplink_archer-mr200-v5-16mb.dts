@@ -106,18 +106,18 @@
 			partition@20000 {
 				compatible = "tplink,firmware";
 				label = "firmware";
-				reg = <0x20000 0x7b0000>;
+				reg = <0x20000 0xfb0000>;
 			};
 
-			partition@7d0000 {
+			partition@fd0000 {
 				label = "config";
-				reg = <0x7d0000 0x10000>;
+				reg = <0xfd0000 0x10000>;
 				read-only;
 			};
 
-			partition@7e0000 {
+			partition@fe0000 {
 				label = "romfile";
-				reg = <0x7e0000 0x10000>;
+				reg = <0xfe0000 0x10000>;
 				read-only;
 
 				nvmem-layout {
@@ -133,9 +133,9 @@
 				};
 			};
 
-			partition@7f0000 {
+			partition@ff0000 {
 				label = "radio";
-				reg = <0x7f0000 0x10000>;
+				reg = <0xff0000 0x10000>;
 				read-only;
 
 				nvmem-layout {
@@ -152,6 +152,7 @@
 					};
 				};
 			};
+
 		};
 	};
 };
